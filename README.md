@@ -1,7 +1,4 @@
 # lowlatency-matching-engine
-A C++20 limit order book and matching engine with price-time priority, a lock-free SPSC queue, and latency/throughput benchmarks.
-
-# lowlatency-matching-engine
 
 I'm building a limit order book and matching engine in C++20. Orders match by price first, then by arrival time.
 
