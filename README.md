@@ -260,9 +260,6 @@ Nothing measured yet. Once the matching loop and SPSC queue are wired up, I'll p
 | Limit add + match | - | *TBD* | *TBD* | *TBD* | *TBD* |
 | Cancel heavy | - | *TBD* | *TBD* | *TBD* | *TBD* |
 
-## Author
-
-Built and maintained by **Shubham Patel** ([@techindro](https://github.com)).
 
 ## License
 
