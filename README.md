@@ -148,6 +148,3 @@ Measured on Windows with `g++ (MinGW.org GCC-6.3.0-1) 6.3.0` (`-O2 -std=c++1z`):
 
 ## License
 Released under the [MIT License](https://opensource.org/licenses/MIT).
-
-
-[MIT](LICENSE)
