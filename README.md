@@ -147,6 +147,7 @@ Measured on Windows with `g++ (MinGW.org GCC-6.3.0-1) 6.3.0` (`-O2 -std=c++1z`):
 *\*Note: `std::chrono::steady_clock` on MinGW/Windows has coarse tick resolution, so sub-microsecond single-order operations round to `0 ns`.*
 
 ## License
-Released under the MIT License.
+Released under the [MIT License](https://opensource.org/licenses/MIT).
+
 
 [MIT](LICENSE)
