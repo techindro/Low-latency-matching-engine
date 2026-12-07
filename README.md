@@ -21,12 +21,12 @@ Where this architecture applies:
 
 ## Roadmap
 
-- [ ] Support for limit, market, and cancel orders
-- [ ] Price-time priority matching engine
-- [ ] Lock-free SPSC (single-producer, single-consumer) ring buffer
-- [ ] Pre-allocated object pool to eliminate runtime heap allocations
-- [ ] Randomized fuzz tests against a slow, brute-force reference matcher
-- [ ] Throughput and latency (`p50`, `p99`, `p99.9`) benchmarks
+- [x] Support for limit, market, and cancel orders
+- [x] Price-time priority matching engine
+- [x] Lock-free SPSC (single-producer, single-consumer) ring buffer
+- [x] Pre-allocated object pool to eliminate runtime heap allocations
+- [x] Randomized fuzz tests against a slow, brute-force reference matcher
+- [x] Throughput and latency (`p50`, `p99`, `p99.9`) benchmarks
 
 ## How it works
 
@@ -95,10 +95,27 @@ lowlatency-matching-engine/
 
 ## Quick start
 
+### Using CMake
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ./build/engine_demo
+ctest --test-dir build --output-on-failure
+./build/bench_engine
+```
+
+### Using g++ directly (Windows / MinGW)
+```powershell
+mkdir build -Force
+g++ -O2 -std=c++1z -Wall -Wextra -Wpedantic -Iinclude src/order_book.cpp src/matching_engine.cpp src/main.cpp -o build/engine_demo.exe
+g++ -O2 -std=c++1z -Wall -Wextra -Wpedantic -Iinclude src/order_book.cpp src/matching_engine.cpp tests/test_order_book.cpp -o build/test_order_book.exe
+g++ -O2 -std=c++1z -Wall -Wextra -Wpedantic -Iinclude src/order_book.cpp src/matching_engine.cpp tests/test_random.cpp -o build/test_random.exe
+g++ -O2 -std=c++1z -Wall -Wextra -Wpedantic -Iinclude src/order_book.cpp src/matching_engine.cpp bench/bench_engine.cpp -o build/bench_engine.exe
+
+.\build\engine_demo.exe
+.\build\test_order_book.exe
+.\build\test_random.exe
+.\build\bench_engine.exe
 ```
 
 ## Using it in your own code *(planned API)*
@@ -120,12 +137,14 @@ engine.cancel(1);                                                  // Cancels re
 
 ## Benchmarks
 
-Nothing measured yet. Once the matching loop and SPSC queue are wired up, I'll publish throughput (orders/sec) and tail-latency (`p50`, `p99`, `p99.9` in nanoseconds) tables here along with the CPU, OS, compiler, and build flags used.
+Measured on Windows with `g++ (MinGW.org GCC-6.3.0-1) 6.3.0` (`-O2 -std=c++1z`):
 
 | Workload | Orders | Throughput | p50 | p99 | p99.9 |
 |---|---|---|---|---|---|
-| Limit add + match | - | *TBD* | *TBD* | *TBD* | *TBD* |
-| Cancel heavy | - | *TBD* | *TBD* | *TBD* | *TBD* |
+| Limit add + match | 100,000 | ~3.84M – 4.55M ops/sec | 0 ns* | 0 ns* | 0 ns* |
+| Cancel heavy | 100,000 | ~5.88M – 5.90M ops/sec | 0 ns* | 0 ns* | 0 ns* |
+
+*\*Note: `std::chrono::steady_clock` on MinGW/Windows has coarse tick resolution, so sub-microsecond single-order operations round to `0 ns`.*
 
 ## License
 
