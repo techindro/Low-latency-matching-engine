@@ -6,7 +6,7 @@ It matches incoming buy and sell orders using strict **price-time priority** (be
 
 The repo is still in its early days. Right now, you'll find the core `Order` struct, a minimal demo executable, and the CMake/CI setup. The matching loop and lock-free queue are up next.
 
-![architecture](docs/architecture.png)
+![architecture](docs/architecture.jpg)
 
 ## The problem
 
@@ -37,7 +37,7 @@ The engine separates order ingestion from matching across two pinned threads so 
 3. **Matching:** Incoming orders walk the opposite side of the book (best ask for buys, best bid for sells), filling resting orders in FIFO order at each price level.
 4. **Memory reuse:** Order nodes are pulled from and returned to a pre-allocated `ObjectPool` rather than calling `new`/`delete` mid-session.
 
-![orderbook internals](docs/orderbook_internals.png)
+![orderbook internals](docs/orderbook_internals.jpg)
 
 ## Target complexity
 
@@ -139,7 +139,7 @@ It matches incoming buy and sell orders using strict **price-time priority** (be
 
 The repo is still in its early days. Right now, you'll find the core `Order` struct, a minimal demo executable, and the CMake/CI setup. The matching loop and lock-free queue are up next.
 
-![architecture](docs/architecture.png)
+![architecture](docs/architecture.jpg)
 
 ## The problem
 
